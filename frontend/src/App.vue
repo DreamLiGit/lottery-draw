@@ -4,6 +4,8 @@ import axios from 'axios'
 import PrizeCard from './components/PrizeCard.vue'
 import ResultModal from './components/ResultModal.vue'
 
+const showRule=ref(false);
+
 const title = ref('我的第一个Vue应用')
 const prizes = ref([])
 const remainingDraws = ref(0)
@@ -61,6 +63,12 @@ onMounted(loadActivity)
     </section>
 
     <section class="draw-panel" :class="{ 'is-drawing': loading }">
+      <button class="reset-button" @click="showRule = !showRule">
+      {{ showRule ? '收起规则' : '查看抽奖规则' }}
+      </button>
+      <p v-if="showRule" class="tips">
+        每抽必中！中奖后次数自动减 1，剩余 0 次时按钮不可用。
+      </p>
       <div class="draw-count"><span>剩余抽奖次数</span><strong>{{ remainingDraws }}</strong><em>次</em></div>
       <button class="draw-button" :disabled="loading || remainingDraws <= 0" @click="draw">
         {{ loading ? '抽奖中…' : remainingDraws > 0 ? '立即抽奖' : '次数已用完' }}
