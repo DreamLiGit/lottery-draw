@@ -1,0 +1,374 @@
+﻿/* =============================================
+   Java Jackpot — Lucky Draw for Developers
+   Warm golden-hour palette, Outfit + Inter type
+   ============================================= */
+
+/* === Design Tokens === */
+:root {
+  /* Palette */
+  --bg:           #fcf7f0;
+  --primary:      #d62828;
+  --gold:         #d4a017;
+  --gold-deep:    #b8860b;
+  --ink:          #1e1e24;
+  --text-muted:   #6b6b6b;
+  --surface:      #ffffff;
+  --success:      #059669;
+  --fail-bg:      #fef2f2;
+  --fail-border:  #fecaca;
+
+  /* Typography */
+  --font-display: '"Outfit"', '"Inter"', 'Segoe UI', sans-serif;
+  --font-body:    '"Inter"', '"Microsoft YaHei"', '"PingFang SC"', '"Noto Sans SC"', sans-serif;
+
+  /* Radius */
+  --radius-sm: 14px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+}
+
+/* === Reset === */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+/* === Page Layout === */
+.page {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 54px 24px 80px;
+}
+
+/* === Hero Section === */
+.hero {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.eyebrow {
+  color: var(--primary);
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 4px;
+  font-size: 11px;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+h1 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(30px, 6.5vw, 48px);
+  color: var(--ink);
+  margin: 10px 0 8px;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+
+.hero > p:last-child {
+  color: var(--text-muted);
+  font-size: 15px;
+  margin: 0;
+}
+
+/* === Draw Panel (signature element) === */
+.draw-panel {
+  margin: 0 auto 32px;
+  padding: 36px 28px 32px;
+  max-width: 480px;
+  text-align: center;
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  box-shadow:
+    0 8px 32px rgba(30, 30, 36, 0.06),
+    0 2px 8px rgba(30, 30, 36, 0.04);
+  transition: box-shadow 0.3s;
+}
+
+.draw-count {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+.draw-count span {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+}
+
+/* === Signature: massive golden number === */
+.draw-count strong {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 88px;
+  line-height: 1;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-deep) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  transition: filter 0.3s;
+}
+
+.draw-count em {
+  font-style: normal;
+  color: var(--text-muted);
+  font-size: 14px;
+  margin-top: 2px;
+}
+
+/* === Draw Button === */
+.draw-button {
+  display: block;
+  width: 100%;
+  margin-top: 26px;
+  padding: 16px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  color: #fff;
+  background: var(--primary);
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  box-shadow: 0 6px 0 #a31e1e;
+  transition: transform 0.1s, box-shadow 0.1s;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.draw-button:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 3px 0 #a31e1e;
+}
+
+.draw-button:disabled {
+  background: #c4b5a5;
+  box-shadow: none;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Shimmer overlay */
+.draw-button::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.25) 50%,
+    transparent 70%
+  );
+  transform: translateX(-100%);
+}
+
+/* === Reset Button === */
+.reset-button {
+  margin-top: 14px;
+  background: none;
+  border: 0;
+  color: var(--text-muted);
+  font-size: 13px;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: color 0.2s;
+}
+
+.reset-button:hover {
+  color: var(--ink);
+}
+
+/* === Tips === */
+.tips {
+  margin: 16px 0 0;
+  color: var(--text-muted);
+  font-size: 15px;
+}
+
+/* === Error === */
+.error {
+  text-align: center;
+  color: var(--primary);
+  font-size: 14px;
+  max-width: 520px;
+  margin: 0 auto 32px;
+}
+
+/* === Prize Section === */
+.prize-section {
+  margin-top: 48px;
+}
+
+.prize-section h2 {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.prize-section > p {
+  color: var(--text-muted);
+  font-size: 14px;
+  margin: 6px 0 20px;
+}
+
+.prize-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+/* === Prize Cards (rendered as <article> by PrizeCard.vue) === */
+.prize-list article {
+  position: relative;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 18px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  box-shadow: 0 4px 16px rgba(30, 30, 36, 0.05);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.prize-list article:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(212, 160, 23, 0.12);
+}
+
+.prize-list article .icon {
+  font-size: 32px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.prize-list article h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 15px;
+  margin: 0;
+}
+
+.prize-list article p {
+  margin: 4px 0 0;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.prize-list article .probability {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 12px;
+}
+
+/* === Animations — Drawing State === */
+
+/* Big number bounce + glow */
+.is-drawing .draw-count strong {
+  animation: number-bounce 0.45s ease-in-out infinite alternate;
+}
+
+/* Button pulse */
+.is-drawing .draw-button {
+  animation: button-pulse 0.45s ease-in-out infinite alternate;
+}
+
+/* Shimmer sweep */
+.is-drawing .draw-button::after {
+  animation: shine 0.7s ease-in-out infinite;
+}
+
+/* Prize card flash (staggered) */
+.prize-section.is-drawing .prize-list article {
+  animation: card-flash 0.6s ease-in-out infinite alternate;
+}
+.prize-section.is-drawing .prize-list article:nth-child(2) { animation-delay: 0.12s; }
+.prize-section.is-drawing .prize-list article:nth-child(3) { animation-delay: 0.24s; }
+.prize-section.is-drawing .prize-list article:nth-child(4) { animation-delay: 0.36s; }
+
+@keyframes number-bounce {
+  to {
+    transform: translateY(-5px) scale(1.06);
+    filter: brightness(1.25) drop-shadow(0 4px 12px rgba(212, 160, 23, 0.35));
+  }
+}
+
+@keyframes button-pulse {
+  to {
+    transform: translateY(-2px) scale(1.02);
+  }
+}
+
+@keyframes shine {
+  to {
+    transform: translateX(250%);
+  }
+}
+
+@keyframes card-flash {
+  to {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 28px rgba(212, 160, 23, 0.18);
+  }
+}
+
+/* === Responsive === */
+@media (max-width: 560px) {
+  .page {
+    padding: 32px 16px 60px;
+  }
+
+  .prize-list {
+    grid-template-columns: 1fr;
+  }
+
+  .draw-panel {
+    padding: 28px 20px 24px;
+  }
+
+  .draw-count strong {
+    font-size: 72px;
+  }
+
+  h1 {
+    font-size: clamp(26px, 7vw, 34px);
+  }
+}
+
+/* === Reduced Motion === */
+@media (prefers-reduced-motion: reduce) {
+  .is-drawing .draw-count strong,
+  .is-drawing .draw-button,
+  .is-drawing .draw-button::after,
+  .prize-section.is-drawing .prize-list article {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,5 @@
+spring:
+  application:
+    name: lottery-backend
+server:
+  port: 8080
