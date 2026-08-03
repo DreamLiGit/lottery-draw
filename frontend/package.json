@@ -12,7 +12,7 @@
     "@vitejs/plugin-vue": "latest",
     "axios": "latest",
     "vite": "latest",
-    "vue": "latest"
-  },
-  "devDependencies": {}
+    "vue": "latest",
+    "vue-router": "^4.6.4"
+  }
 }
